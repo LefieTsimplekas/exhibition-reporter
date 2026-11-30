@@ -28,6 +28,7 @@ export const DEFAULTS: Required<Omit<ExhibitionConfig, 'id' | 'name'>> = {
 };
 
 export const EXHIBITIONS: ExhibitionConfig[] = [
+  { id: '86-FGE-2027', name: 'FGEnergy 2027' },
   { id: 'demo', name: 'Δοκιμαστική έκθεση (δείγμα δεδομένων)' },
   // Παράδειγμα πραγματικής έκθεσης:
   // { id: 'deth-2026', name: '90ή ΔΕΘ 2026' },
