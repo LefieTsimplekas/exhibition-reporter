@@ -1,0 +1,7 @@
+node_modules
+dist
+# Ποτέ πραγματικά δεδομένα στο repo
+*.xlsx
+*.xls
+*.csv
+!scripts/**
