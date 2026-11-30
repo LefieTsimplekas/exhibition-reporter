@@ -116,3 +116,12 @@ table.compact td, table.compact th { padding: 5px 8px; font-size: 12px; }
   .dropzone > button { grid-column: 1; }
 }
 .ghost.danger { border-color: var(--error-line); color: var(--error-ink); background: var(--error-bg); }
+.topbar-right { display: flex; gap: 16px; align-items: center; }
+.code-entry { max-width: 460px; margin: 48px auto; padding: 28px; }
+.code-entry form { display: flex; gap: 8px; margin: 16px 0 8px; }
+.code-input { flex: 1; font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; letter-spacing: 0.02em; }
+.code-input:focus, .primary:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.primary { background: var(--text); color: #fff; border: none; border-radius: 8px; padding: 10px 18px; font-weight: 600; }
+.primary:disabled { opacity: 0.4; cursor: default; }
+.code-error { color: var(--error-ink); background: var(--error-bg); padding: 8px 10px; border-radius: 6px; margin: 4px 0 8px; }
+.nowrap { white-space: nowrap; }
