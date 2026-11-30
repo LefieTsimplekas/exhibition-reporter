@@ -6,7 +6,7 @@
  *          και η λίστα ελέγχων.
  */
 import type { DetectedTable, TableKind } from './detect';
-import { columnReader } from './detect';
+import { columnReader, KIND_LABEL } from './detect';
 import type { DayNum } from './normalize';
 import { afmKey, fmtDay, isBlank, norm, num, round2, text, toDay, todayDay, weekday } from './normalize';
 import type { ResolvedExhibition } from '../config/exhibitions';
@@ -440,6 +440,19 @@ export function buildModel(tables: DetectedTable[], cfg: ResolvedExhibition, tod
   }
 
   // ───────────────────────────── Έλεγχοι ─────────────────────────────
+
+  // Δύο φύλλα του ίδιου είδους αθροίζονται: αν είναι αντίγραφα, διπλομετράνε
+  for (const k of Object.keys(loaded) as TableKind[]) {
+    const list = byKind(k);
+    if (list.length > 1) {
+      issues.push({
+        id: `duplicate-kind-${k}`, severity: 'warning', banner: k === 'exhibitors' || k === 'tickets',
+        title: `${list.length} φύλλα αναγνωρίστηκαν ως ${KIND_LABEL[k]} και ενώθηκαν`,
+        detail: 'Αν κάποιο είναι αντίγραφο ή σύνοψη των ίδιων δεδομένων, τα νούμερα διπλομετρούνται. Αφαιρέστε το από το αρχείο ή μετονομάστε τις στήλες του.',
+        rows: list.map((t) => ({ Αρχείο: t.fileName, Φύλλο: t.sheetName, Γραμμές: t.rows.length })),
+      });
+    }
+  }
 
   if (!loaded.exhibitors) {
     issues.push({ id: 'no-exhibitors', severity: 'error', banner: true, title: 'Δεν έχει φορτωθεί αρχείο Εκθετών', detail: 'Ρίξτε το export των εκθετών για να υπολογιστούν τα νούμερα.' });
