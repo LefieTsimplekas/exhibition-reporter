@@ -20,6 +20,7 @@ export function ExhibitionPage({ cfg }: { cfg: ResolvedExhibition }) {
   const [tab, setTab] = useState<Tab>('overview');
   const [upto, setUpto] = useState<number | null>(null);
   const [dragOver, setDragOver] = useState(false);
+  const [confirmClear, setConfirmClear] = useState(false);
 
   useEffect(() => {
     loadExhibition(cfg.id).then(setStored);
@@ -61,7 +62,12 @@ export function ExhibitionPage({ cfg }: { cfg: ResolvedExhibition }) {
   }
 
   async function onClear() {
-    if (!window.confirm(`Διαγραφή όλων των αποθηκευμένων δεδομένων της έκθεσης «${cfg.name}» από αυτόν τον browser;`)) return;
+    // Επιβεβαίωση με δεύτερο κλικ (χωρίς αναδυόμενο παράθυρο του browser)
+    if (!confirmClear) {
+      setConfirmClear(true);
+      return;
+    }
+    setConfirmClear(false);
     await clearExhibition(cfg.id);
     setStored({ tables: [], history: [] });
     setMessage('Τα δεδομένα διαγράφηκαν από αυτόν τον browser.');
@@ -135,7 +141,11 @@ export function ExhibitionPage({ cfg }: { cfg: ResolvedExhibition }) {
             );
           })}
         </ul>
-        {stored.tables.length > 0 && <button className="ghost small" onClick={onClear}>Διαγραφή δεδομένων</button>}
+        {stored.tables.length > 0 && (
+          <button className={`ghost small ${confirmClear ? 'danger' : ''}`} onClick={onClear} onBlur={() => setConfirmClear(false)}>
+            {confirmClear ? 'Πατήστε ξανά για επιβεβαίωση διαγραφής' : 'Διαγραφή δεδομένων'}
+          </button>
+        )}
       </section>
 
       {model && (
